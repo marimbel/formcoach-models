@@ -1,0 +1,14 @@
+                           precision    recall  f1-score   support
+
+         push_up__correct       0.47      0.44      0.45        34
+     push_up__elbow_flare       0.95      0.45      0.61        40
+         push_up__hip_sag       0.00      0.00      0.00         2
+     push_up__partial_rom       0.00      0.00      0.00         0
+           squat__correct       0.87      0.97      0.92       368
+      squat__forward_lean       0.97      0.85      0.91       286
+         squat__heel_lift       0.98      0.93      0.95       246
+squat__insufficient_depth       0.00      0.00      0.00         0
+
+                 accuracy                           0.88       976
+                macro avg       0.53      0.46      0.48       976
+             weighted avg       0.91      0.88      0.89       976

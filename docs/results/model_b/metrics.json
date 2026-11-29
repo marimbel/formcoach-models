@@ -1,0 +1,120 @@
+{
+ "base": {
+  "overall": {
+   "json_valid": 1.0,
+   "schema_ok": 1.0,
+   "action_match": 0.7833333333333333,
+   "error_match": 0.85,
+   "cue_len_ok": 1.0,
+   "number_grounding_rate": 1.0,
+   "latency_p50_ms": 1699.7886179997295,
+   "latency_p95_ms": 2009.544057399307,
+   "n": 60
+  },
+  "by_case_type": {
+   "conflict": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 0.3333333333333333,
+    "error_match": 0.3333333333333333,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 1638.9148349999232,
+    "latency_p95_ms": 1840.1818279999134,
+    "n": 6
+   },
+   "low_visibility": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 0.25,
+    "error_match": 0.5,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 1790.9001634998276,
+    "latency_p95_ms": 1893.7146030501026,
+    "n": 4
+   },
+   "natural": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 0.9090909090909091,
+    "error_match": 0.9545454545454546,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 1708.310028499909,
+    "latency_p95_ms": 2133.2559038,
+    "n": 44
+   },
+   "uncertain": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 0.6666666666666666,
+    "error_match": 0.8333333333333334,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 1711.392774500382,
+    "latency_p95_ms": 1898.6290382490552,
+    "n": 6
+   }
+  }
+ },
+ "tuned": {
+  "overall": {
+   "json_valid": 1.0,
+   "schema_ok": 1.0,
+   "action_match": 0.9333333333333333,
+   "error_match": 0.95,
+   "cue_len_ok": 1.0,
+   "number_grounding_rate": 1.0,
+   "latency_p50_ms": 2118.4384270009105,
+   "latency_p95_ms": 3953.332908599077,
+   "n": 60
+  },
+  "by_case_type": {
+   "conflict": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 0.6666666666666666,
+    "error_match": 0.6666666666666666,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 2438.843905500107,
+    "latency_p95_ms": 3542.93605175053,
+    "n": 6
+   },
+   "low_visibility": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 1.0,
+    "error_match": 1.0,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 1912.9764085000716,
+    "latency_p95_ms": 2654.049534000023,
+    "n": 4
+   },
+   "natural": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 0.9545454545454546,
+    "error_match": 0.9772727272727273,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 2103.655958001582,
+    "latency_p95_ms": 3997.169894200306,
+    "n": 44
+   },
+   "uncertain": {
+    "json_valid": 1.0,
+    "schema_ok": 1.0,
+    "action_match": 1.0,
+    "error_match": 1.0,
+    "cue_len_ok": 1.0,
+    "number_grounding_rate": 1.0,
+    "latency_p50_ms": 1888.8809060008498,
+    "latency_p95_ms": 3164.5810192499084,
+    "n": 6
+   }
+  }
+ }
+}

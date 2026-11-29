@@ -1,0 +1,23 @@
+{
+ "run": "probe",
+ "eval_split": "val",
+ "n_test_reps": 976,
+ "n_test_crops": 1420,
+ "rep_accuracy": 0.8831967213114754,
+ "rep_macro_precision": 0.5292044830456484,
+ "rep_macro_recall": 0.45515766095999316,
+ "rep_macro_f1": 0.48014220673487573,
+ "crop_accuracy": 0.7845070422535211,
+ "per_exercise_accuracy": {
+  "push_up": 0.4342105263157895,
+  "squat": 0.9211111111111111
+ },
+ "per_participant_accuracy": {
+  "mdl1": 0.638095238095238,
+  "mdl19": 0.5789473684210527,
+  "mdl23": 0.6455696202531646,
+  "zsq05": 0.9708994708994709,
+  "zsq08": 0.9441489361702128
+ },
+ "binary_error_vs_correct_f1": 0.9077757685352622
+}

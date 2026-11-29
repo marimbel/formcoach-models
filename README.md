@@ -17,6 +17,30 @@ is in [`docs/wiki/`](docs/wiki/Home.md) and on the [project wiki](https://github
 **Start here: [Training guide](docs/wiki/Training-Guide.md)** ([PDF](docs/FormCoach_Training_Guide.pdf)), step by step from data to a working app.
 To update the wiki after editing `docs/wiki/`, run `bash scripts/publish_wiki.sh` from your own computer.
 
+## Results (pilot, Nov 28 2026)
+
+📄 Full write-up: **[Documentation Report (PDF)](https://github.com/marimbel/formcoach-app/blob/main/docs/FormCoach_Documentation_Report.pdf)**
+in formcoach-app. Raw outputs: [`docs/results/`](docs/results/) and [`docs/DATA_REPORT.md`](docs/DATA_REPORT.md).
+All numbers are on the 5 held-out **validation** participants (public data only; no own test participants yet).
+
+**Model A** (976 val reps): rep accuracy 0.88, macro-F1 0.52 (fine-tuned) vs 0.48 (frozen probe), error-vs-correct F1 0.91.
+
+| Exercise | Joint-angle LR | Probe (frozen) | Fine-tuned |
+|---|---|---|---|
+| Squat (900 reps) acc / macro-F1 | 0.846 / 0.526 | 0.921 / 0.694 | 0.906 / 0.693 |
+| Push-up (76 reps) acc / macro-F1 | 0.487 / 0.318 | 0.434 / 0.266 | 0.618 / 0.339 |
+
+**Model B** (60 reviewed held-out situations), base Gemini 3.5 Flash → fine-tuned: action match 78% → 93%,
+error match 85% → 95%; JSON validity, cue length and number grounding 100% for both; latency p50 1.7 s → 2.1 s.
+By case type (action match): natural 91% → 95%, conflict 33% → 67%, uncertain 67% → 100%, low visibility 25% → 100%.
+The first tuning run (v1) was invalid: the draft rule picked "reposition" for nearly every side-view rep, fixed in
+`formcoach/coaching_kb.py` (commit 293a662).
+
+Colab notebooks used for these results: [`notebooks/colab_model_a_finish.ipynb`](notebooks/colab_model_a_finish.ipynb)
+(resume extraction with parallel pose, train from local disk, evaluate, export) and
+[`notebooks/colab_gemini_pilot.ipynb`](notebooks/colab_gemini_pilot.ipynb) (val participants as Model B test,
+in-notebook review, ~900-example training set, status check, base vs tuned with an action-mix sanity check).
+
 ## Data sources
 
 | Source | What | License | Used for |

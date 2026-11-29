@@ -1,0 +1,14 @@
+{
+ "squat": {
+  "accuracy": 0.8455555555555555,
+  "macro_f1": 0.5259120144056219,
+  "n_eval": 900,
+  "eval_split": "val"
+ },
+ "push_up": {
+  "accuracy": 0.4868421052631579,
+  "macro_f1": 0.3183087027914614,
+  "n_eval": 76,
+  "eval_split": "val"
+ }
+}

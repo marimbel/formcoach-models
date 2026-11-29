@@ -1,0 +1,33 @@
+{
+ "data": "/content/processed",
+ "mode": "probe",
+ "out": "/content/drive/MyDrive/formcoach/runs/probe",
+ "epochs_head": "15",
+ "epochs_ft": "20",
+ "unfreeze": "60",
+ "lr_head": "0.001",
+ "lr_ft": "0.0001",
+ "batch": "32",
+ "dropout": "0.3",
+ "weights": "imagenet",
+ "seed": "663",
+ "class_names": [
+  "squat__correct",
+  "squat__knee_valgus",
+  "squat__forward_lean",
+  "squat__insufficient_depth",
+  "squat__heel_lift",
+  "lunge__correct",
+  "lunge__knee_alignment",
+  "lunge__forward_lean",
+  "lunge__insufficient_depth",
+  "push_up__correct",
+  "push_up__hip_sag",
+  "push_up__elbow_flare",
+  "push_up__partial_rom"
+ ],
+ "n_train": 10411,
+ "n_val": 1420,
+ "trainable_params": 12493,
+ "tf_version": "2.21.0"
+}
