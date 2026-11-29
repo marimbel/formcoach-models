@@ -1,4 +1,4 @@
-# FormCoach: data acquisition and training video script (≈ 13 minutes)
+# FormCoach: data acquisition and training video script (≈ 10–11 minutes)
 
 This video explains how the data was collected and prepared and how the models were trained. It follows the
 slide deck **"FormCoach: Data Acquisition and Training"** one slide at a time. The slide number for each scene
@@ -19,22 +19,12 @@ is in its heading.
 ### Slide 2. What we had to train (0:20–0:55)
 "FormCoach uses four models. Two are pretrained and used as they are: BlazePose, which finds body points on the phone, and Gemini's image model for the visual trainer. Two we trained ourselves. Model A, a MobileNetV3 image classifier that looks at the body at the bottom of a rep and names the form error. And Model B, Gemini 3.5 Flash, fine-tuned to turn all that evidence into one coaching decision and a short spoken cue. Everything in this video is about A and B."
 
-### Slide 3. What one training example is (≈ 4 minutes; later timings shift by about 3 minutes)
-"Let's be precise about what the models actually learn from, starting with Model A, the image classifier.
+### Slide 3. What one training example is (≈ 1¾ minutes)
+"For Model A, one example is one rep. Form errors show most clearly at the bottom of a rep, so we find the deepest point using the knee angle, or the elbow angle for push-ups. We take the three deepest frames, crop a square around the body, and resize it to 224 pixels. The model scores all three crops and averages them, so each rep gets one answer.
 
-For Model A, one training example is one rep. A rep is a whole movement, down and back up, but the form errors we care about are most visible at one moment: the bottom. That's when the knees cave in, the torso tips forward, or the hips sag. So the pipeline finds the deepest point of each rep using the knee angle, or the elbow angle for push-ups. It keeps the three deepest frames, the bottom and the frames on either side of it, because a single frame can be blurry or slightly off.
+Each rep is labelled with one of 13 classes: correct form or a specific error. For squats: knees caving in, leaning forward, not going deep enough, or heels lifting. For lunges: the front knee drifting past the toes, leaning forward, or not going deep enough. For push-ups: hips sagging, elbows flaring out, or not going all the way down. The app only compares the classes for the exercise you picked.
 
-For each of those frames we draw a square box around the body points with a 15% margin and crop it. That way the model sees the person, not the room. The crop is resized to 224 by 224 pixels, the input size MobileNetV3 expects. During training we randomly zoom, flip and change the brightness and contrast a little, so the model doesn't memorise one camera or one lighting setup. At prediction time the model scores all three crops and we average them, so one rep gets one answer.
-
-The label comes from the file name of the clip, which we set when we imported or labelled it. There are 13 classes across three exercises. Squats have five: correct, knee valgus (the knees caving inward), forward lean (the chest tipping too far forward), insufficient depth (not getting the hips down to knee height), and heel lift (the heels coming off the floor). Lunges have four: correct, knee alignment (the front knee drifting far past the toes), forward lean, and insufficient depth. Push-ups have four: correct, hip sag (the hips dropping below the line from shoulders to ankles), elbow flare (the elbows pointing straight out to the sides), and partial range of motion (the chest never getting near the floor).
-
-The model always outputs all 13 probabilities, but the app knows which exercise you picked, so it only compares the classes for that exercise. A squat can never be labelled as a push-up error. Alongside each crop we also save the joint angles at the bottom, like trunk lean, knee angles and how wide the knees are compared with the ankles. Those angles feed our baseline model and Model B.
-
-For Model B, the Gemini coach, one example is a 'rep just finished' situation. It's exactly the package the app sends to the cloud after every rep. It contains the exercise and rep number, the camera view, how visible the body was, Model A's probability for every error, the joint-angle measurements, and what was detected on the last three reps. The bottom-of-rep crop is attached as an image.
-
-The target is the reply a good coach would give, written as JSON. It has an action: coach to correct an error, praise for a good rep, hold to stay quiet when the evidence is weak, or reposition when it can't see you. It also has the error, a cue of at most 12 words that the phone speaks out loud, a one- or two-sentence explanation that must quote real measurements, a severity, and a short description that the image model uses to draw the correct form.
-
-So, for example: a side-view squat, Model A says 'forward lean' with 85% confidence, the trunk is leaning 52 degrees, and the last two reps also leaned. The right reply is to coach forward lean, with a cue like 'Chest up, sit your hips back.' Severity goes up, because it keeps happening. The point of fine-tuning is to teach Gemini those judgement calls, including when not to say anything."
+For Model B, one example is a 'rep just finished' situation: the exact package the app sends after every rep. That's Model A's prediction, the joint angles, how visible the body was, the camera view, the last three reps, and the crop image. It's paired with the reply a good coach would give: whether to correct, praise, stay quiet or ask you to move, plus a short spoken cue of at most 12 words and an explanation based on real measurements."
 
 ### Slide 4. Public datasets (1:35–2:25)
 "Recording hundreds of labelled reps ourselves wasn't realistic in time, so we searched for public data that matches our exercises and errors. We used three datasets, all with licences that allow this kind of use. A Zenodo squat image set with good, bad-back and bad-heel folders. A Mendeley multi-view video set with 26 people filmed from three angles doing squats and push-ups, labelled good or bad. And REHAB24-6, where every lunge and push-up rep is marked correct or incorrect. This is also why we switched our third exercise from chest press to push-ups: nobody publishes chest-press form data. Our own recordings are kept for the final test set only."
