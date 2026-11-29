@@ -115,7 +115,10 @@ def draft_response(situation: dict, rng: random.Random | None = None) -> dict:
     rng = rng or random.Random(0)
     ex = situation["exercise"]
     q = situation["pose_quality"]
-    if not q.get("required_visible", True) or q.get("visibility", 1) < 0.6:
+    # Reposition only when overall visibility is low. `required_visible` needs every required joint on BOTH
+    # sides >= 0.5, which side/oblique views almost always fail (the far limbs are occluded), so using it
+    # here turned ~90% of real reps into "reposition" drafts (found in the Model B v1 pilot).
+    if q.get("visibility", 1) < 0.6:
         return dict(action="reposition", error=None, cue=REPOSITION[ex],
                     explanation=f"Key joints were only {q.get('visibility', 0):.0%} visible, so form can't be judged reliably.",
                     severity=None, visual_prompt=None)

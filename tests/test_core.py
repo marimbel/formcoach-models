@@ -170,6 +170,9 @@ def test_drafts_always_valid():
 def test_draft_decisions():
     assert draft_response(_situation("squat", "knee_valgus", 0.9, vis=0.4, req=False))["action"] == "reposition"
     assert draft_response(_situation("squat", "knee_valgus", 0.35))["action"] == "hold"
+    # side view: far-side joints occluded (required_visible False) but body clearly visible -> still coach
+    occl = draft_response(_situation("squat", "forward_lean", 0.9, vis=0.8, req=False, view="side"))
+    assert occl["action"] == "coach"
     r = draft_response(_situation("squat", "correct", 0.9, hist=["knee_valgus"]))
     assert r["action"] == "praise" and "previous" in r["explanation"]
     rep = draft_response(_situation("squat", "forward_lean", 0.8, hist=["forward_lean", "forward_lean"]))
