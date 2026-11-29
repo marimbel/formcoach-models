@@ -36,6 +36,8 @@ By case type (action match): natural 91% → 95%, conflict 33% → 67%, uncertai
 The first tuning run (v1) was invalid: the draft rule picked "reposition" for nearly every side-view rep, fixed in
 `formcoach/coaching_kb.py` (commit 293a662).
 
+Data acquisition and training video: [narration script](docs/training_video_script.md), matching the slide deck "FormCoach: Data Acquisition and Training".
+
 Colab notebooks used for these results: [`notebooks/colab_model_a_finish.ipynb`](notebooks/colab_model_a_finish.ipynb)
 (resume extraction with parallel pose, train from local disk, evaluate, export) and
 [`notebooks/colab_gemini_pilot.ipynb`](notebooks/colab_gemini_pilot.ipynb) (val participants as Model B test,
