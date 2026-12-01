@@ -42,6 +42,10 @@ which have no training data.
 | Lunge (22 reps) | – | 0.18 | 0.18 |
 | Push-up (28 reps) | 0.79 | 0.00 | 0.00 |
 
+Follow-up ([`scripts/04c_fusion.py`](scripts/04c_fusion.py), [`docs/results/fusion/`](docs/results/fusion/)): fusing the
+angle classifier with Model A (weight chosen on validation, w = 0.5) reaches only 0.24 on test, because Model A is
+confidently wrong on the new clips; the angle classifier alone gets 0.53 (an observation, not a model choice).
+
 **Model B** (60 reviewed held-out situations), base Gemini 3.5 Flash → fine-tuned: action match 78% → 93%,
 error match 85% → 95%; JSON validity, cue length and number grounding 100% for both; latency p50 1.7 s → 2.1 s.
 By case type (action match): natural 91% → 95%, conflict 33% → 67%, uncertain 67% → 100%, low visibility 25% → 100%.
