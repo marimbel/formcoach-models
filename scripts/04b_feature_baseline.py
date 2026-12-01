@@ -46,6 +46,9 @@ def main():
         tr, te = (sub.split == "train").to_numpy(), (sub.split == args.eval_split).to_numpy()
         if not tr.any() or not te.any():
             continue
+        if len(set(y[tr])) < 2:
+            print(f"== {ex} == skipped: training data has only one class ({set(y[tr]).pop()})")
+            continue
         clf = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced"))
         clf.fit(X[tr], y[tr])
         yp = clf.predict(X[te])
