@@ -1,0 +1,35 @@
+{
+ "run": "finetune",
+ "eval_split": "test",
+ "n_test_reps": 80,
+ "n_test_crops": 240,
+ "rep_accuracy": 0.15,
+ "rep_macro_precision": 0.03737373737373737,
+ "rep_macro_recall": 0.16666666666666666,
+ "rep_macro_f1": 0.06072874493927125,
+ "crop_accuracy": 0.1625,
+ "per_exercise_accuracy": {
+  "lunge": 0.18181818181818182,
+  "push_up": 0.0,
+  "squat": 0.26666666666666666
+ },
+ "per_participant_accuracy": {
+  "p01": 0.5,
+  "p02": 0.23529411764705882,
+  "p03": 0.0,
+  "p04": 0.0,
+  "p05": 0.0,
+  "p06": 0.0,
+  "p08": 0.0,
+  "p09": 0.0,
+  "p10": 0.0,
+  "p12": 1.0,
+  "p13": 0.0,
+  "p14": 0.0,
+  "p15": 0.0,
+  "p16": 0.0,
+  "p17": 0.0,
+  "p18": 0.0
+ },
+ "binary_error_vs_correct_f1": 0.05714285714285714
+}

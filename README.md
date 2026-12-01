@@ -17,11 +17,11 @@ is in [`docs/wiki/`](docs/wiki/Home.md) and on the [project wiki](https://github
 **Start here: [Training guide](docs/wiki/Training-Guide.md)** ([PDF](docs/FormCoach_Training_Guide.pdf)), step by step from data to a working app.
 To update the wiki after editing `docs/wiki/`, run `bash scripts/publish_wiki.sh` from your own computer.
 
-## Results (pilot, Nov 28 2026)
+## Results (Nov 30 2026)
 
 📄 Full write-up: **[Documentation Report (PDF)](https://github.com/marimbel/formcoach-app/blob/main/docs/FormCoach_Documentation_Report.pdf)**
 in formcoach-app. Raw outputs: [`docs/results/`](docs/results/) and [`docs/DATA_REPORT.md`](docs/DATA_REPORT.md).
-All numbers are on the 5 held-out **validation** participants (public data only; no own test participants yet).
+Validation numbers are on the 5 held-out **validation** participants (public data). Test numbers are on our own recordings.
 
 **Model A** (976 val reps): rep accuracy 0.88, macro-F1 0.52 (fine-tuned) vs 0.48 (frozen probe), error-vs-correct F1 0.91.
 
@@ -30,13 +30,25 @@ All numbers are on the 5 held-out **validation** participants (public data only;
 | Squat (900 reps) acc / macro-F1 | 0.846 / 0.526 | 0.921 / 0.694 | 0.906 / 0.693 |
 | Push-up (76 reps) acc / macro-F1 | 0.487 / 0.318 | 0.434 / 0.266 | 0.618 / 0.339 |
 
+**Model A test set** (our own 25 phone clips, 80 reps; [`docs/results/model_a_test/`](docs/results/model_a_test/),
+[`notebooks/colab_model_a_test.ipynb`](notebooks/colab_model_a_test.ipynb)): the image model does not generalise to
+a new room and people. It calls 74 of 80 reps "correct": rep accuracy 0.15 (probe and fine-tuned), error-vs-correct
+F1 0.06. The joint-angle baseline transfers much better: squat 0.43, push-up 0.79. 18 test reps are lunge errors,
+which have no training data.
+
+| Test accuracy | Joint-angle LR | Probe (frozen) | Fine-tuned |
+|---|---|---|---|
+| Squat (30 reps) | 0.43 | 0.27 | 0.27 |
+| Lunge (22 reps) | – | 0.18 | 0.18 |
+| Push-up (28 reps) | 0.79 | 0.00 | 0.00 |
+
 **Model B** (60 reviewed held-out situations), base Gemini 3.5 Flash → fine-tuned: action match 78% → 93%,
 error match 85% → 95%; JSON validity, cue length and number grounding 100% for both; latency p50 1.7 s → 2.1 s.
 By case type (action match): natural 91% → 95%, conflict 33% → 67%, uncertain 67% → 100%, low visibility 25% → 100%.
 The first tuning run (v1) was invalid: the draft rule picked "reposition" for nearly every side-view rep, fixed in
 `formcoach/coaching_kb.py` (commit 293a662).
 
-Data acquisition and training video: [narration script](docs/training_video_script.md), matching the slide deck "FormCoach: Data Acquisition and Training".
+Data acquisition and training video: [narration script](docs/training_video_script.md) (short 6-minute version: [training_video_script_short.md](docs/training_video_script_short.md)), matching the slide deck "FormCoach: Data Acquisition and Training".
 
 Colab notebooks used for these results: [`notebooks/colab_model_a_finish.ipynb`](notebooks/colab_model_a_finish.ipynb)
 (resume extraction with parallel pose, train from local disk, evaluate, export) and
